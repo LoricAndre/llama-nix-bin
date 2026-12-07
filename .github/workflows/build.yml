@@ -95,10 +95,20 @@ jobs:
         with:
           name: ${{ vars.CACHIX_CACHE }}
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          skipPush: true
       - name: Build all package outputs
         env:
           PACKAGE: ${{ matrix.channel }}-${{ matrix.backend }}
         run: nix build --print-build-logs --out-link result ".#${PACKAGE}^*"
+      - name: Push package outputs
+        env:
+          CACHIX_CACHE: ${{ vars.CACHIX_CACHE }}
+        run: cachix push "$CACHIX_CACHE" ./result*
+      - name: Pin package output
+        env:
+          CACHIX_CACHE: ${{ vars.CACHIX_CACHE }}
+          PACKAGE: ${{ matrix.channel }}-${{ matrix.backend }}
+        run: cachix pin "$CACHIX_CACHE" "$PACKAGE" ./result --keep-revisions 1
       - name: Record output paths
         env:
           PACKAGE: ${{ matrix.channel }}-${{ matrix.backend }}
