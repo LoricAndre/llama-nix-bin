@@ -108,7 +108,14 @@ jobs:
         env:
           CACHIX_CACHE: ${{ vars.CACHIX_CACHE }}
           PACKAGE: ${{ matrix.channel }}-${{ matrix.backend }}
-        run: cachix pin "$CACHIX_CACHE" "$PACKAGE" ./result --keep-revisions 1
+        run: |
+          hash=$(basename "$(readlink -f result)" | cut -c1-32)
+          # Paths found in an upstream cache are not pushed, and a pin needs the path in this cache.
+          if curl -sf -o /dev/null "https://$CACHIX_CACHE.cachix.org/$hash.narinfo"; then
+            cachix pin "$CACHIX_CACHE" "$PACKAGE" ./result --keep-revisions 1
+          else
+            echo "::warning::$PACKAGE ($hash) is not in $CACHIX_CACHE, no pin"
+          fi
       - name: Record output paths
         env:
           PACKAGE: ${{ matrix.channel }}-${{ matrix.backend }}
