@@ -24,11 +24,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797181256,
-        "narHash": "sha256-wEZ9c/cqKwSUXaJzm+BhTk0gDHoS83GmSXf0LEInT2s=",
+        "lastModified": 1797275956,
+        "narHash": "sha256-al+ko1BAkc517T7G1fGG9uwILrFGxS6dluc2VxE7WVQ=",
         "owner": "ggml-org",
         "repo": "llama.cpp",
-        "rev": "5dbb191752a217f1269217fbaa3cb71b811da5d8",
+        "rev": "f5b4584c7f76af92728f642124a0043436cafbc3",
         "type": "github"
       },
       "original": {
