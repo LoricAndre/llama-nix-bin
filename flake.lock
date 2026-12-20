@@ -24,11 +24,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797670918,
-        "narHash": "sha256-ZtcVM5fx7V9PQ9eQAqLs0e+EiK/5lJZzQUD5Qc/piEA=",
+        "lastModified": 1797750087,
+        "narHash": "sha256-E+xvIpC6gtFZ52n969UI9Bim29pY9YBbOGwf/8tLcCA=",
         "owner": "ggml-org",
         "repo": "llama.cpp",
-        "rev": "b1c080690dc313ba9a326cb485c6cfde5f87acc4",
+        "rev": "80d05b1e6341d6b2c40833417e9b9ce9ea82d3b7",
         "type": "github"
       },
       "original": {
@@ -71,11 +71,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1797538450,
-        "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
+        "lastModified": 1797719385,
+        "narHash": "sha256-UgwRsfGoNoMjKFOyAY/xWPsF2XcxUUAt54h///W4ceU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
+        "rev": "278fc0985ac9e8660f513971a9192699f0b63dd1",
         "type": "github"
       },
       "original": {
